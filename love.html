@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Counting Love - Cute Version 💕</title>
+<style>
+  body {
+    font-family: 'Georgia', serif;
+    background: linear-gradient(135deg, #fce4ec 0%, #f3e5f5 50%, #e8f5e8 100%);
+    min-height: 100vh;
+    padding: 20px;
+    color: #4a5568;
+    overflow-x: hidden;
+  }
+
+  .container {
+    max-width: 600px;
+    margin: 0 auto;
+    background: rgba(255,255,255,0.95);
+    border-radius: 24px;
+    padding: 40px;
+    box-shadow: 0 20px 50px rgba(219,112,147,0.2);
+    border: 2px solid rgba(219,112,147,0.2);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .title {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #db7093;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+  }
+
+  .login-btn {
+    background: linear-gradient(135deg,#ff6b9d,#db7093);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 15px rgba(219,112,147,0.3);
+    transition: transform 0.3s ease;
+  }
+  .login-btn:hover { transform: scale(1.1); }
+  .hidden { display: none; }
+
+  .partners-section {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+  }
+
+  .partner-input {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .partner-input input[type="text"],
+  .partner-input input[type="date"] {
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 2px solid rgba(219,112,147,0.3);
+    text-align: center;
+    font-weight: 600;
+    font-size: 1rem;
+    margin-bottom: 8px;
+    background: rgba(255,255,255,0.9);
+  }
+
+  .partner-photo {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 10px;
+    border: 2px solid #ff6b9d;
+  }
+
+  .upload-btn {
+    display: inline-block;
+    background: linear-gradient(135deg,#ff6b9d,#db7093);
+    color: white;
+    padding: 6px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+    transition: transform 0.2s;
+  }
+  .upload-btn:hover { transform: scale(1.05); }
+
+  input[type="file"] { display: none; }
+
+  .heart-icon {
+    font-size: 2.5rem;
+    color: #ff6b9d;
+    animation: heartbeat 1s infinite;
+    align-self: center;
+  }
+  @keyframes heartbeat { 0%,100%{transform:scale(1);}50%{transform:scale(1.3);} }
+
+  .days-counter {
+    background: linear-gradient(135deg, #ff6b9d, #db7093);
+    border-radius: 16px;
+    padding: 30px;
+    color: white;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 30px rgba(219,112,147,0.3);
+    animation: glow 2s infinite alternate;
+  }
+  .days-number { font-size: 3.5rem; font-weight: bold; }
+  .days-label { font-size: 1.2rem; font-weight: 600; }
+
+  .floating-heart {
+    position: absolute;
+    font-size: 1.5rem;
+    color: #ff6b9d;
+    animation: floatUp linear forwards;
+  }
+  @keyframes floatUp { 0%{transform:translateY(0) scale(1);opacity:1;} 100%{transform:translateY(-200px) scale(1.5);opacity:0;} }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1 class="title">💕 Counting Love 💕</h1>
+
+  <!-- Login Button -->
+  <button id="loginBtn" class="login-btn">👤 Login</button>
+
+  <!-- Main content (hidden before login) -->
+  <div id="mainContent" class="hidden">
+    <div class="partners-section">
+      <!-- Partner 1 -->
+      <div class="partner-input">
+        <img id="photo1" class="partner-photo" src="https://via.placeholder.com/80" alt="Partner 1">
+        <label class="upload-btn" for="upload1">Upload Photo</label>
+        <input type="file" accept="image/*" id="upload1">
+        <input type="text" id="partner1" placeholder="Your Name">
+        <input type="date" id="birth1" placeholder="Your Birthday">
+      </div>
+
+      <div class="heart-icon">💖</div>
+
+      <!-- Partner 2 -->
+      <div class="partner-input">
+        <img id="photo2" class="partner-photo" src="https://via.placeholder.com/80" alt="Partner 2">
+        <label class="upload-btn" for="upload2">Upload Photo</label>
+        <input type="file" accept="image/*" id="upload2">
+        <input type="text" id="partner2" placeholder="Partner Name">
+        <input type="date" id="birth2" placeholder="Partner Birthday">
+      </div>
+    </div>
+
+    <div class="date-section">
+      <input type="date" id="startDate" class="date-input">
+    </div>
+
+    <div id="counterDisplay">
+      <div class="days-counter">
+        <div id="daysNumber">0</div>
+        <div id="daysLabel">Days of Love</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Show main content after login
+document.getElementById('loginBtn').addEventListener('click', () => {
+  document.getElementById('loginBtn').style.display = 'none';
+  document.getElementById('mainContent').classList.remove('hidden');
+  for(let i=0;i<30;i++) createHeart();
+});
+
+// Floating hearts
+function createHeart(){
+  const heart = document.createElement('div');
+  heart.textContent = '💖';
+  heart.className = 'floating-heart';
+  heart.style.left = Math.random() * 90 + '%';
+  heart.style.animationDuration = 2 + Math.random()*2 + 's';
+  document.querySelector('.container').appendChild(heart);
+  setTimeout(() => heart.remove(), 4000);
+}
+
+// Image upload preview
+function setupUpload(inputId, imgId){
+  document.getElementById(inputId).addEventListener('change', (e)=>{
+    const file = e.target.files[0];
+    if(file){
+      const reader = new FileReader();
+      reader.onload = (ev)=>{ document.getElementById(imgId).src = ev.target.result; }
+      reader.readAsDataURL(file);
+    }
+  });
+}
+setupUpload('upload1','photo1');
+setupUpload('upload2','photo2');
+
+// Counter logic
+function updateCounter() {
+  const startDateInput = document.getElementById('startDate').value;
+  if (!startDateInput) return;
+  const startDate = new Date(startDateInput);
+  const today = new Date();
+  const diffDays = Math.floor((today - startDate)/(1000*60*60*24));
+  document.getElementById('daysNumber').textContent = diffDays;
+  document.getElementById('daysLabel').textContent = diffDays===1?'Day of Love':'Days of Love';
+}
+document.getElementById('startDate').addEventListener('change', updateCounter);
+</script>
+</body>
+</html>
